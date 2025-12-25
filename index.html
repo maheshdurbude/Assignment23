@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bulb Toggler</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1f1c2c, #928dab);
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        text-align: center;
+        background: #ffffff;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .bulb {
+        width: 120px;
+        height: 160px;
+        border-radius: 50% 50% 45% 45%;
+        background: #444;
+        margin: 0 auto 25px;
+        position: relative;
+        transition: all 0.4s ease;
+    }
+
+    .bulb::after {
+        content: "";
+        width: 40px;
+        height: 30px;
+        background: #555;
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 0 0 8px 8px;
+    }
+
+    .bulb.on {
+        background: #ffeb3b;
+        box-shadow: 0 0 40px #ffeb3b,
+                    0 0 80px #ffeb3b;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        background: #1f1c2c;
+        color: #fff;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #928dab;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Bulb Toggler</h1>
+
+    <div id="bulb" class="bulb"></div>
+
+    <button onclick="toggleBulb()">Turn ON</button>
+</div>
+
+<script>
+    let isOn = false;
+
+    function toggleBulb() {
+        const bulb = document.getElementById("bulb");
+        const btn = document.querySelector("button");
+
+        isOn = !isOn;
+
+        if (isOn) {
+            bulb.classList.add("on");
+            btn.textContent = "Turn OFF";
+        } else {
+            bulb.classList.remove("on");
+            btn.textContent = "Turn ON";
+        }
+    }
+</script>
+
+</body>
+</html>
